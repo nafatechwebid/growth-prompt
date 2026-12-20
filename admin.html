@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#e9eeec;color:#13262b}
+h1{font-size:22px}
+input,button{font:inherit;padding:11px;border-radius:9px;border:1px solid #c9d4d1;width:100%;margin:4px 0;box-sizing:border-box}
+button{background:#2b3a8c;color:#fff;border:0;cursor:pointer}
+button.g{background:#fff;color:#13262b;border:1px solid #c9d4d1}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.x{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #c9d4d1;padding:7px 6px;text-align:left}
+tr.c{cursor:pointer}
+#m{min-height:1.4em;font-size:14px}
+</style>
+</head>
+<body>
+<h1>Admin Growth Prompt Studio</h1>
+<input id="k" type="password" placeholder="Kunci admin (ADMIN_KEY)" autocomplete="off">
+<input id="e" type="email" placeholder="Email pelanggan">
+<div class="r">
+  <button id="on" type="button">Jadikan Premium</button>
+  <button id="off" class="g" type="button">Kembalikan ke Gratis</button>
+</div>
+<button id="ld" class="g" type="button">Muat daftar pengguna</button>
+<p id="m" role="status"></p>
+<div class="x"><table><thead><tr><th>Email</th><th>Paket</th><th>Pakai</th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const $=id=>document.getElementById(id);
+try{$("k").value=sessionStorage.getItem("ak")||""}catch(e){}
+async function call(path,body){
+  const key=$("k").value;try{sessionStorage.setItem("ak",key)}catch(e){}
+  const o={headers:{"x-admin-key":key,"content-type":"application/json"}};
+  if(body){o.method="POST";o.body=JSON.stringify(body)}
+  const r=await fetch(path,o);const d=await r.json().catch(()=>({}));
+  return {ok:r.ok,d};
+}
+async function setPlan(plan){
+  const email=$("e").value.trim();
+  if(!email){$("m").textContent="Isi email dulu.";return}
+  const r=await call("/api/admin/set",{email,plan});
+  $("m").textContent=r.ok?"Berhasil: "+email+" menjadi "+plan+".":(r.d.error||"Gagal.");
+  if(r.ok)load();
+}
+async function load(){
+  const r=await call("/api/admin/users");
+  if(!r.ok){$("m").textContent=r.d.error||"Gagal memuat.";return}
+  const tb=$("tb");tb.innerHTML="";
+  r.d.forEach(u=>{
+    const tr=document.createElement("tr");tr.className="c";
+    [u.email,u.plan,u.used].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+    tr.onclick=()=>{$("e").value=u.email;window.scrollTo(0,0)};
+    tb.appendChild(tr);
+  });
+  $("m").textContent=r.d.length+" pengguna. Ketuk baris untuk mengisi email.";
+}
+$("on").onclick=()=>setPlan("premium");$("off").onclick=()=>setPlan("free");$("ld").onclick=load;
+</script>
+</body>
+</html>
