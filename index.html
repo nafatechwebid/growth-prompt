@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Growth Prompt Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Generator prompt marketing untuk UMKM: riset, copywriting, video, visual, iklan, WhatsApp, dan marketplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eeec;--ink:#13262b;--mut:#51666b;--card:#fbfcfb;--line:#c9d4d1;--acc:#2b3a8c;--hi:#f3b72f;--ok:#1f7a4d;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+header{padding:20px 0 8px}
+.brand{font-weight:800;font-size:15px;color:var(--acc)}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:10px 0 8px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 18px;max-width:56ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 12px;font-weight:600}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:600px){.row{grid-template-columns:1fr 1fr}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.gens{display:grid;gap:8px}
+.gen{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.gen b{display:block;font-size:15px}
+.gen span{font-size:13px;color:var(--mut)}
+.gen[aria-pressed=true]{border:2px solid var(--acc);padding:10px 11px;background:#eef0fb}
+.btn{width:100%;margin-top:16px;border:0;border-radius:12px;background:var(--hi);color:#241a00;font:inherit;font-weight:800;font-size:17px;padding:14px;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.btn2{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.btn2.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.err{color:#a3261b;font-size:14px;margin:10px 0 0;min-height:1em}
+#out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:260px;line-height:1.55}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.ok{color:var(--ok);font-size:14px}
+.hist{display:grid;gap:8px}
+.h{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.h div{min-width:0}
+.h b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h span{font-size:12px;color:var(--mut)}
+.h .acts{display:flex;gap:6px;flex:none}
+.empty{color:var(--mut);font-size:14px;margin:0}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand" id="brand"></div>
+  <h1>Tulis satu ide produk, dapat prompt marketing yang siap dipakai.</h1>
+  <p class="sub">Isi data usaha, pilih jenis prompt, lalu salin hasilnya ke ChatGPT, Gemini, Claude, atau AI lain. Tinjau dan sesuaikan hasilnya sebelum dipakai.</p>
+</header>
+
+<section class="card">
+  <h2>Data usaha</h2>
+  <label for="p">Nama produk atau ide usaha</label>
+  <input id="p" placeholder="Contoh: Keripik pisang cokelat Bu Rina" autocomplete="off">
+  <div class="row">
+    <div><label for="a">Target pelanggan <small>(opsional)</small></label>
+    <input id="a" placeholder="Contoh: ibu rumah tangga, mahasiswa" autocomplete="off"></div>
+    <div><label for="t">Nada bahasa</label>
+    <select id="t"><option>Santai dan akrab</option><option>Profesional</option><option>Hangat dan meyakinkan</option><option>Lucu dan ringan</option><option>Tegas dan to the point</option></select></div>
+  </div>
+  <label for="u">Keunggulan atau promo <small>(opsional)</small></label>
+  <textarea id="u" rows="2" placeholder="Contoh: tanpa pengawet, kirim sehari sampai, diskon 10% minggu ini"></textarea>
+</section>
+
+<section class="card">
+  <h2>Pilih jenis prompt</h2>
+  <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+  <div class="gens" id="gens"></div>
+  <button class="btn" id="go" type="button">Buat prompt</button>
+  <p class="err" id="err" role="alert"></p>
+</section>
+
+<section class="card" id="res" hidden>
+  <h2 id="rt">Hasil prompt</h2>
+  <textarea id="out" rows="14" aria-label="Hasil prompt"></textarea>
+  <div class="bar">
+    <button class="btn2 main" id="copy" type="button">Salin prompt</button>
+    <button class="btn2" id="regen" type="button">Buat ulang</button>
+    <span class="ok" id="cm" role="status"></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Riwayat di perangkat ini</h2>
+  <div class="hist" id="hist"></div>
+</section>
+<footer id="foot"></footer>
+</div>
+
+<script>
+// ====== UBAH DI SINI ======
+const BRAND = "Growth Prompt Studio";
+const FOOT = "© 2026 Growth Prompt Studio";
+// ==========================
+
+const G = [
+["Riset & Strategi","5 Level Market Research","Dari kebutuhan permukaan sampai motivasi terdalam pelanggan","analis riset pasar untuk UMKM Indonesia","Lakukan riset pasar bertingkat dalam 5 level. Level 1: siapa pasar yang membeli dan seberapa besar. Level 2: masalah nyata yang mereka rasakan. Level 3: solusi yang sudah mereka coba dan kenapa kurang memuaskan. Level 4: keberatan dan rasa takut sebelum membeli. Level 5: motivasi dan keinginan terdalam yang mendorong keputusan beli. Di akhir, rangkum 5 insight paling berguna dan 5 ide konten dari insight tersebut.","Tiap level punya judul, 4-6 poin, dan contoh kalimat asli yang mungkin diucapkan pelanggan."],
+["Riset & Strategi","Analisis Kompetitor","Peta pesaing, celah, dan posisi unik","konsultan strategi marketing","Petakan 5 jenis pesaing (langsung dan tidak langsung) untuk produk ini. Untuk tiap pesaing jelaskan cara mereka menjual, kelebihan, kelemahan, dan celah yang bisa dimanfaatkan. Tutup dengan 3 pilihan posisi unik (positioning) yang bisa dipakai usaha saya.","Tabel ringkas, lalu rekomendasi positioning beserta alasannya."],
+["Riset & Strategi","Persona Pelanggan","3 profil pelanggan lengkap","peneliti perilaku konsumen","Buat 3 persona pelanggan ideal. Untuk tiap persona: gambaran singkat, rutinitas harian, masalah utama, alasan membeli, keberatan, tempat mereka mencari informasi, dan kata-kata yang mereka pakai sehari-hari.","Satu bagian per persona, bahasa sederhana."],
+["Copywriting","Caption & Hook","Pembuka yang menahan orang berhenti scroll","copywriter media sosial","Tulis 10 hook pembuka dan 5 caption lengkap untuk produk ini. Gunakan gaya yang berbeda-beda: pertanyaan, cerita singkat, angka, kontras, dan testimoni. Setiap caption diakhiri ajakan bertindak yang jelas.","Daftar bernomor. Caption maksimal 120 kata dan boleh memakai emoji secukupnya."],
+["Copywriting","Headline & CTA","Judul dan tombol ajakan beragam","copywriter direct response","Buat 15 headline dan 10 kalimat ajakan (CTA) untuk produk ini. Kelompokkan headline berdasarkan sudutnya: manfaat, masalah, rasa penasaran, bukti, dan urgensi yang jujur.","Dua daftar: headline per kelompok, lalu CTA."],
+["Copywriting","Sales Copy (Masalah-Solusi)","Naskah jualan panjang yang runtut","copywriter penjualan","Tulis naskah jualan dengan alur: masalah, perburuk masalah, solusi, bukti, penawaran, penutup. Jangan membuat klaim yang tidak bisa dibuktikan. Tandai bagian yang perlu saya isi dengan data asli, misalnya testimoni.","Naskah utuh 250-400 kata, paragraf pendek."],
+["Video","Script Reels / TikTok","Naskah video pendek 15-45 detik","penulis naskah video pendek","Buat 3 naskah video vertikal berdurasi 15-45 detik. Tiap naskah berisi: hook 3 detik pertama, isi per adegan, teks di layar, narasi, dan penutup dengan ajakan. Sertakan saran visual yang mudah diambil dengan HP.","Tabel adegan: waktu, visual, narasi, teks layar."],
+["Video","Script UGC","Gaya ulasan pelanggan yang natural","kreator konten UGC","Tulis 3 naskah video gaya UGC seolah pelanggan nyata bercerita memakai produk ini. Bahasa harus natural dan tidak terdengar seperti iklan. Sertakan arahan ekspresi dan sudut pengambilan gambar.","Naskah per video dengan catatan arahan di tanda kurung."],
+["Video","Storytelling Brand","Cerita di balik usaha","penulis cerita brand","Susun cerita singkat tentang awal mula usaha ini, masalah yang ingin diselesaikan, dan nilai yang dipegang. Buat dalam 3 versi: untuk video 60 detik, untuk postingan panjang, dan untuk halaman Tentang Kami. Beri tanda bagian yang harus saya isi dengan fakta asli.","Tiga versi, tiap versi diberi judul."],
+["Visual","Poster Promo","Prompt gambar untuk poster","art director","Tulis 3 prompt gambar bahasa Inggris untuk poster promo produk ini yang bisa dipakai di generator gambar AI. Tiap prompt menjelaskan subjek, komposisi, gaya, warna, pencahayaan, ruang kosong untuk teks, dan rasio. Tambahkan juga teks yang sebaiknya ditaruh di poster (bahasa Indonesia).","Prompt bahasa Inggris, lalu usulan teks poster bahasa Indonesia."],
+["Visual","Foto Produk","Prompt foto produk bergaya studio","fotografer produk","Tulis 5 prompt gambar bahasa Inggris untuk foto produk dengan latar dan suasana berbeda: studio bersih, gaya hidup, flat lay, close-up tekstur, dan momen penggunaan. Sebutkan sudut kamera, lensa, pencahayaan, dan properti.","Daftar 5 prompt, tiap prompt satu paragraf."],
+["Visual","Visual Iklan","Konsep gambar untuk iklan berbayar","art director iklan digital","Buat 4 konsep visual iklan untuk produk ini, masing-masing dengan ide utama, deskripsi gambar, teks singkat pada gambar, dan prompt gambar bahasa Inggris untuk membuatnya.","Per konsep: ide, deskripsi, teks gambar, prompt."],
+["Media Sosial","Ide Konten 30 Hari","Daftar ide konten satu bulan","content strategist","Buat 30 ide konten untuk satu bulan. Bagi ke dalam 5 pilar konten: edukasi, bukti, di balik layar, hiburan, dan penawaran. Tiap ide berisi judul, format (foto, carousel, video), dan satu kalimat arahan isi.","Tabel 30 baris: hari, pilar, judul, format, arahan."],
+["Media Sosial","Kalender Konten Mingguan","Jadwal posting satu minggu","social media manager","Susun kalender konten 7 hari untuk produk ini, berisi platform, jam posting yang disarankan, topik, format, caption singkat, dan tujuan tiap posting (kenalan, percaya, atau beli).","Tabel per hari."],
+["Media Sosial","Carousel Edukasi","Isi slide untuk carousel","desainer konten edukasi","Buat 3 carousel 7 slide tentang topik yang berguna bagi calon pelanggan produk ini. Slide 1 adalah judul yang memancing, slide 2-6 isi, slide 7 ajakan. Tiap slide maksimal 25 kata.","Per carousel: judul, lalu teks slide 1 sampai 7."],
+["Iklan","Angle & Hook Iklan","Sudut pendekatan iklan yang berbeda","media buyer kreatif","Temukan 8 sudut iklan berbeda untuk produk ini dan tulis 2 hook untuk tiap sudut. Jelaskan sudut itu cocok untuk calon pelanggan yang mana (belum kenal, sudah tahu, atau hampir beli).","Daftar sudut dengan alasan singkat."],
+["Iklan","Ad Copy Meta Ads","Teks iklan Facebook dan Instagram","copywriter iklan berbayar","Tulis 4 versi teks iklan Facebook/Instagram: teks utama, judul, dan deskripsi. Panjang teks utama bervariasi (pendek, sedang, panjang). Patuhi aturan iklan: tanpa klaim berlebihan dan tanpa janji hasil pasti.","Per versi: teks utama, judul, deskripsi."],
+["Iklan","Variasi Uji A/B","Rencana uji iklan","analis performa iklan","Rancang rencana uji A/B untuk iklan produk ini: 3 variabel yang diuji (hook, visual, penawaran), 2-3 varian tiap variabel, metrik yang dipantau, dan cara membaca hasilnya untuk anggaran kecil.","Tabel rencana lalu panduan membaca hasil."],
+["Halaman Jualan","Struktur Sales Page","Kerangka halaman jualan","spesialis halaman penjualan","Rancang kerangka halaman jualan untuk produk ini, bagian demi bagian, dari hero hingga FAQ. Untuk tiap bagian tulis tujuan, judul usulan, dan isi singkat. Sertakan 8 pertanyaan yang sering diajukan beserta jawabannya.","Daftar bagian berurutan."],
+["Halaman Jualan","Landing Page HTML","Kode satu halaman siap pakai","web developer front-end","Buatkan satu file HTML landing page lengkap (CSS di dalam file, tanpa library) untuk produk ini, nyaman dibuka di HP. Isi: hero, manfaat, cara pesan, testimoni (placeholder), FAQ, dan tombol WhatsApp. Gunakan teks bahasa Indonesia yang sudah jadi, bukan lorem ipsum.","Kode HTML utuh dalam satu blok."],
+["WhatsApp","Skrip Closing Chat","Alur chat dari tanya sampai bayar","admin penjualan WhatsApp","Tulis alur percakapan WhatsApp untuk calon pembeli: sapaan, gali kebutuhan, tawarkan produk, tangani 5 keberatan umum (harga, ragu kualitas, ongkir, waktu, bandingkan toko lain), ajakan order, dan konfirmasi pembayaran. Bahasa singkat dan ramah.","Template pesan siap salin dengan [nama] dan [produk] sebagai variabel."],
+["WhatsApp","Follow-up Pelanggan","Pesan lanjutan yang tidak memaksa","admin layanan pelanggan","Buat 6 pesan follow-up: belum balas, sudah tanya harga tapi diam, sudah order belum bayar, setelah barang sampai, minta testimoni, dan ajak beli lagi. Tiap pesan maksimal 50 kata.","Daftar pesan dengan keterangan kapan dikirim."],
+["WhatsApp","Format Order","Template form pemesanan","admin penjualan","Buat template format pemesanan yang mudah diisi pelanggan lewat WhatsApp, plus pesan balasan konfirmasi order, pesan penagihan, dan pesan resi pengiriman.","Empat template siap salin."],
+["Marketplace","Judul & Deskripsi Produk","Teks listing Shopee, Tokopedia, dan sejenisnya","spesialis listing marketplace","Tulis 5 judul produk (maksimal 100 karakter, kata kunci di depan) dan 1 deskripsi lengkap yang rapi: manfaat, spesifikasi, isi paket, cara pakai, dan catatan penting. Tambahkan 15 kata kunci pencarian yang relevan.","Judul bernomor, deskripsi, lalu daftar kata kunci."],
+["Marketplace","Selling Point","Alasan membeli yang jelas","product marketer","Gali 10 selling point produk ini. Ubah tiap fitur menjadi manfaat yang dirasakan pelanggan, lalu tulis satu kalimat pendek yang bisa dipakai di gambar produk.","Tabel: fitur, manfaat, kalimat pendek."]
+];
+const CATS=[...new Set(G.map(g=>g[0]))];
+const $=id=>document.getElementById(id);
+let cat=CATS[0], sel=0, last=null;
+$("brand").textContent=BRAND; $("foot").textContent=FOOT; document.title=BRAND;
+
+function chips(){
+  $("chips").innerHTML="";
+  CATS.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="chip";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",c===cat);
+    b.onclick=()=>{cat=c;sel=0;chips();gens()};
+    $("chips").appendChild(b);
+  });
+}
+function list(){return G.filter(g=>g[0]===cat)}
+function gens(){
+  $("gens").innerHTML="";
+  list().forEach((g,i)=>{
+    const b=document.createElement("button");
+    b.className="gen";b.type="button";b.setAttribute("aria-pressed",i===sel);
+    b.innerHTML="<b></b><span></span>";
+    b.children[0].textContent=g[1];b.children[1].textContent=g[2];
+    b.onclick=()=>{sel=i;gens()};
+    $("gens").appendChild(b);
+  });
+}
+function build(g,v){
+  return "Peran: Kamu adalah "+g[3]+" yang berpengalaman membantu usaha kecil di Indonesia.\n\n"+
+  "DATA USAHA\n- Produk/ide: "+v.p+"\n- Target pelanggan: "+(v.a||"belum ditentukan, usulkan 3 kemungkinan dan pilih yang paling masuk akal")+
+  "\n- Keunggulan/promo: "+(v.u||"belum diisi, gali dari informasi produk")+"\n- Nada bahasa: "+v.t+
+  "\n\nTUGAS\n"+g[4]+"\n\nFORMAT HASIL\n"+g[5]+
+  "\n\nATURAN\n- Gunakan bahasa Indonesia yang natural.\n- Jangan mengarang data, harga, atau testimoni. Beri tanda [ISI SENDIRI] bila butuh data dari saya.\n- Jika informasi di atas kurang, ajukan maksimal 3 pertanyaan di awal, lalu tetap berikan draf terbaikmu.";
+}
+function vals(){return {p:$("p").value.trim(),a:$("a").value.trim(),u:$("u").value.trim(),t:$("t").value}}
+function gen(){
+  const v=vals();
+  if(!v.p){$("err").textContent="Isi nama produk atau ide usaha dulu.";$("p").focus();return}
+  $("err").textContent="";
+  const g=list()[sel];
+  const text=build(g,v);
+  last={n:g[1],p:v.p,d:new Date().toLocaleString("id-ID"),x:text};
+  show(last);
+  const h=load();h.unshift(last);save(h.slice(0,30));renderHist();
+  $("res").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function show(r){$("res").hidden=false;$("rt").textContent=r.n;$("out").value=r.x;$("cm").textContent=""}
+function load(){try{return JSON.parse(localStorage.getItem("gps_hist")||"[]")}catch(e){return []}}
+function save(h){try{localStorage.setItem("gps_hist",JSON.stringify(h))}catch(e){}}
+function renderHist(){
+  const h=load(),box=$("hist");box.innerHTML="";
+  if(!h.length){box.innerHTML='<p class="empty">Belum ada riwayat. Prompt yang Anda buat akan muncul di sini.</p>';return}
+  h.forEach((r,i)=>{
+    const d=document.createElement("div");d.className="h";
+    d.innerHTML='<div><b></b><span></span></div><div class="acts"><button class="btn2" type="button">Buka</button><button class="btn2" type="button">Hapus</button></div>';
+    d.querySelector("b").textContent=r.n+": "+r.p;d.querySelector("span").textContent=r.d;
+    const [o,x]=d.querySelectorAll("button");
+    o.onclick=()=>{show(r);$("res").scrollIntoView({behavior:"smooth"})};
+    x.onclick=()=>{const a=load();a.splice(i,1);save(a);renderHist()};
+    box.appendChild(d);
+  });
+}
+$("go").onclick=gen;
+$("regen").onclick=gen;
+$("copy").onclick=async()=>{
+  const t=$("out").value;
+  try{await navigator.clipboard.writeText(t)}catch(e){$("out").select();document.execCommand("copy")}
+  $("cm").textContent="Prompt tersalin.";
+};
+chips();gens();renderHist();
+</script>
+</body>
+</html>
